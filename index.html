@@ -383,11 +383,21 @@
       opacity: 1;
     }
 
-    /* Responsive tweaks */
+    /* Keep mobile layout & proportions aligned with desktop */
+    body, html, #scene {
+      height: 100dvh;
+      min-height: 100%;
+    }
+
     @media (max-width: 640px) {
-      #headline-text { font-size: 1.5rem !important; }
-      .pennant-container { width: 150px !important; top: 18% !important; }
-      #cake-stage { width: 92vw !important; max-width: 390px !important; }
+      #headline-text { font-size: 1.75rem !important; }
+      #subline-text { font-size: 0.85rem !important; }
+      .pennant-container { width: 148px !important; top: 5.5rem !important; left: 0.5rem !important; }
+      .balloon-group { width: 122px !important; bottom: 4.5rem !important; }
+      #cake-stage { width: 320px !important; bottom: 5.25rem !important; }
+      #envelope-balloon-wrap.show { top: 22% !important; }
+      .birthday-card { padding: 1.35rem 1.25rem 1.15rem !important; max-height: 86dvh; overflow-y: auto; }
+      .hand-font { font-size: 1.45rem !important; }
     }
   </style>
 </head>
@@ -883,9 +893,10 @@
       matchActive = true;
       state = 'lighting';
       matchCursor.classList.add('active');
+      matchCursor.style.transform = `translate(${window.innerWidth * 0.5 - 16}px, ${window.innerHeight * 0.45}px) rotate(-18deg)`;
       matchboxBtn.classList.remove('pulse');
       headlineText.textContent = "now light 'em up";
-      sublineText.textContent = "hover or tap each candle to light it";
+      sublineText.textContent = "tap or drag the match across each candle";
       playSparkSound();
     }
 
@@ -913,10 +924,26 @@
       }
     }
 
-    window.addEventListener('pointermove', (e) => {
+    function moveMatchCursor(clientX, clientY) {
       if (!matchActive) return;
-      matchCursor.style.transform = `translate(${e.clientX - 16}px, ${e.clientY - 14}px) rotate(-18deg)`;
+      matchCursor.style.transform = `translate(${clientX - 16}px, ${clientY - 14}px) rotate(-18deg)`;
+      const target = document.elementFromPoint(clientX, clientY);
+      const candleEl = target && target.closest ? target.closest('.candle-unit') : null;
+      if (candleEl) {
+        const idx = Number(candleEl.getAttribute('data-index'));
+        if (!Number.isNaN(idx)) lightCandle(idx);
+      }
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      moveMatchCursor(e.clientX, e.clientY);
     });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!matchActive || !e.touches.length) return;
+      const t = e.touches[0];
+      moveMatchCursor(t.clientX, t.clientY);
+    }, { passive: true });
 
     matchboxBtn.addEventListener('click', () => {
       if (state === 'idle') {
