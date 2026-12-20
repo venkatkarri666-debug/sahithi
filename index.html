@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy Birthday Sahithi! 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Pacifico&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-dark-1: #161426;
+      --bg-dark-2: #241e38;
+      --bg-party-1: #0c4d45;
+      --bg-party-2: #126b5e;
+      --accent-gold: #ffd166;
+      --accent-red: #e63946;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Fredoka', sans-serif;
+      background-color: var(--bg-dark-1);
+      color: #fff;
+    }
+
+    /* Scene Backdrop Transition */
+    #scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 62%, #2c2442 0%, #171429 60%, #0e0c1a 100%);
+      transition: background 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    #scene.celebrate {
+      background: radial-gradient(circle at 50% 55%, #198272 0%, #0f564c 58%, #07332d 100%);
+    }
+
+    /* Warm Ambient Candle Glow Overlay */
+    #warm-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 56%, rgba(255, 190, 80, 0.28) 0%, rgba(255, 140, 40, 0.08) 38%, rgba(0, 0, 0, 0) 70%);
+      transition: opacity 0.5s ease;
+      z-index: 4;
+    }
+
+    /* Subtle Floor Surface */
+    .table-surface {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 16%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0.45) 100%);
+      border-top: 2px solid rgba(255,255,255,0.08);
+      z-index: 2;
+      transition: background 1.2s ease;
+    }
+
+    #scene.celebrate .table-surface {
+      background: linear-gradient(180deg, rgba(255,235,180,0.12) 0%, rgba(4,34,30,0.55) 100%);
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    /* Fairy Lights Bulbs */
+    .bulb {
+      transition: all 0.6s ease;
+      filter: drop-shadow(0 0 6px rgba(255, 214, 102, 0.8));
+    }
+
+    #scene.celebrate .bulb {
+      filter: drop-shadow(0 0 12px rgba(255, 224, 102, 1));
+      animation: twinkle 1.6s infinite alternate ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.75; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Balloon Float Animation */
+    .balloon-group {
+      animation: floatY 4.8s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+    .balloon-group.right {
+      animation: floatY 5.4s ease-in-out infinite reverse;
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    /* Flame Animation */
+    .candle-flame {
+      transform-origin: 50% 90%;
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .candle-flame.lit {
+      opacity: 1;
+      transform: scale(1);
+      animation: flicker 0.18s infinite alternate ease-in-out;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1, 1) rotate(-2deg); }
+      50% { transform: scale(0.94, 1.07) rotate(1.5deg); }
+      100% { transform: scale(1.03, 0.96) rotate(-1deg); }
+    }
+
+    /* Smoke Puff Animation */
+    .smoke-puff {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(235, 235, 240, 0.65);
+      pointer-events: none;
+      animation: riseSmoke 1.6s ease-out forwards;
+      z-index: 18;
+      filter: blur(2px);
+    }
+
+    @keyframes riseSmoke {
+      0% { transform: translate(-50%, 0) scale(0.6); opacity: 0.75; }
+      100% { transform: translate(calc(-50% + var(--drift, 12px)), -90px) scale(2.8); opacity: 0; }
+    }
+
+    /* Floating Red Balloon with Envelope */
+    #envelope-balloon-wrap {
+      position: absolute;
+      top: -260px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: top 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    #envelope-balloon-wrap.show {
+      top: 11%;
+      pointer-events: auto;
+      animation: gentleBob 3.2s ease-in-out infinite 2.2s;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateX(-50%) translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateX(-50%) translateY(-10px) rotate(1.5deg); }
+    }
+
+    /* Draggable / Cursor Matchstick */
+    #match-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 110px;
+      height: 36px;
+      pointer-events: none;
+      z-index: 50;
+      display: none;
+      transform-origin: 12px 18px;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.45));
+    }
+
+    #match-cursor.active {
+      display: block;
+    }
+
+    /* Buttons */
+    .btn-pill {
+      background: linear-gradient(180deg, #ffdf7e 0%, #f5b727 100%);
+      color: #2b1d05;
+      font-weight: 700;
+      border: 2px solid #fff3c4;
+      border-radius: 9999px;
+      padding: 0.65rem 1.45rem;
+      box-shadow: 0 6px 0 #b87d00, 0 10px 20px rgba(0,0,0,0.3);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-pill:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #b87d00, 0 12px 24px rgba(0,0,0,0.35);
+    }
+
+    .btn-pill:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #b87d00, 0 4px 10px rgba(0,0,0,0.25);
+    }
+
+    .btn-red {
+      background: linear-gradient(180deg, #ff6b74 0%, #e63946 100%);
+      color: #fff;
+      border: 2px solid #ffc2c7;
+      box-shadow: 0 6px 0 #9e1b26, 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .btn-red:hover {
+      box-shadow: 0 8px 0 #9e1b26, 0 12px 24px rgba(0,0,0,0.35);
+    }
+
+    .btn-red:active {
+      box-shadow: 0 2px 0 #9e1b26, 0 4px 10px rgba(0,0,0,0.25);
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 9999px;
+      padding: 0.55rem 1.2rem;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.22);
+      transform: translateY(-1px);
+    }
+
+    /* Card Modal */
+    #card-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 15, 18, 0.72);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    #card-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .birthday-card {
+      background: #fffdf5;
+      color: #2c211d;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 22px;
+      padding: 1.75rem 1.75rem 1.5rem;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 0 0 6px rgba(255, 215, 102, 0.45);
+      transform: scale(0.85) translateY(20px);
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      border: 2px dashed #e5b869;
+    }
+
+    #card-modal.open .birthday-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .script-font {
+      font-family: 'Pacifico', cursive;
+    }
+
+    .hand-font {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Mic level bar */
+    #mic-meter-wrap {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0,0,0,0.35);
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    #mic-meter-wrap.active {
+      display: inline-flex;
+    }
+
+    #mic-bar {
+      width: 72px;
+      height: 8px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    #mic-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #4ade80, #facc15, #f87171);
+      transition: width 0.06s linear;
+    }
+
+    /* Pennant Wave */
+    .pennant-flag {
+      transform-origin: left center;
+      animation: pennantWave 3.8s ease-in-out infinite;
+    }
+    @keyframes pennantWave {
+      0%, 100% { transform: rotate(0deg) skewY(0deg); }
+      50% { transform: rotate(-1.5deg) skewY(1deg); }
+    }
+
+    /* Matchbox widget bottom left */
+    #matchbox-btn {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    #matchbox-btn:hover {
+      transform: translateY(-4px) scale(1.04);
+    }
+    #matchbox-btn.pulse {
+      animation: boxPulse 1.6s infinite;
+    }
+    @keyframes boxPulse {
+      0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 209, 102, 0)); }
+      50% { filter: drop-shadow(0 0 14px rgba(255, 209, 102, 0.85)); }
+    }
+
+    /* Toast notification */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(17, 24, 39, 0.92);
+      color: #fff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 9999px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      z-index: 80;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 640px) {
+      #headline-text { font-size: 1.5rem !important; }
+      .pennant-container { width: 150px !important; top: 18% !important; }
+      #cake-stage { width: 92vw !important; max-width: 390px !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scene">
+    <!-- Warm ambient glow when candles are lit -->
+    <div id="warm-glow"></div>
+
+    <!-- Top-right Mute/Unmute Toggle -->
+    <button id="mute-btn" aria-label="Toggle sound" class="absolute top-3 right-3 sm:top-5 sm:right-5 z-40 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 backdrop-blur-md flex items-center justify-center text-white transition active:scale-95">
+      <svg id="icon-sound-on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="icon-sound-off" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+
+    <!-- String Lights & Colorful Bunting Garland SVG -->
+    <svg class="absolute top-0 left-0 w-full h-36 sm:h-44 pointer-events-none z-10" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMin slice">
+      <path d="M -20 12 Q 280 95 600 42 Q 920 -10 1220 65" stroke="#e5d5b7" stroke-width="3" fill="none"/>
+      <g>
+        <polygon points="35,28 85,41 52,82" fill="#e63946"/>
+        <polygon points="105,46 155,56 125,98" fill="#ffd166"/>
+        <polygon points="175,60 225,66 198,110" fill="#06d6a0"/>
+        <polygon points="245,67 295,69 270,113" fill="#4cc9f0"/>
+        <polygon points="315,69 365,67 342,111" fill="#f77f00"/>
+        <polygon points="385,65 435,60 413,104" fill="#ef476f"/>
+        <polygon points="455,58 505,51 485,95" fill="#ffd166"/>
+        <polygon points="525,49 575,43 556,87" fill="#06d6a0"/>
+        <polygon points="595,41 645,35 627,79" fill="#e63946"/>
+        <polygon points="665,33 715,29 697,73" fill="#4cc9f0"/>
+        <polygon points="735,28 785,26 766,70" fill="#f77f00"/>
+        <polygon points="805,26 855,28 834,72" fill="#ef476f"/>
+        <polygon points="875,29 925,33 902,77" fill="#ffd166"/>
+        <polygon points="945,35 995,41 970,84" fill="#06d6a0"/>
+        <polygon points="1015,43 1065,50 1038,93" fill="#e63946"/>
+        <polygon points="1085,52 1135,59 1106,101" fill="#4cc9f0"/>
+      </g>
+
+      <path d="M -20 55 Q 300 155 600 95 Q 900 35 1220 115" stroke="#4a443f" stroke-width="2.5" fill="none"/>
+      <g class="bulb-group">
+        <circle class="bulb" cx="70" cy="84" r="6.5" fill="#ffe899" style="animation-delay:0.1s"/>
+        <circle class="bulb" cx="155" cy="107" r="6.5" fill="#ffcf70" style="animation-delay:0.3s"/>
+        <circle class="bulb" cx="245" cy="121" r="6.5" fill="#ffe899" style="animation-delay:0.5s"/>
+        <circle class="bulb" cx="335" cy="124" r="6.5" fill="#ffcf70" style="animation-delay:0.2s"/>
+        <circle class="bulb" cx="425" cy="118" r="6.5" fill="#ffe899" style="animation-delay:0.7s"/>
+        <circle class="bulb" cx="515" cy="106" r="6.5" fill="#ffcf70" style="animation-delay:0.4s"/>
+        <circle class="bulb" cx="605" cy="94" r="6.5" fill="#ffe899" style="animation-delay:0.6s"/>
+        <circle class="bulb" cx="695" cy="80" r="6.5" fill="#ffcf70" style="animation-delay:0.1s"/>
+        <circle class="bulb" cx="785" cy="72" r="6.5" fill="#ffe899" style="animation-delay:0.4s"/>
+        <circle class="bulb" cx="875" cy="71" r="6.5" fill="#ffcf70" style="animation-delay:0.8s"/>
+        <circle class="bulb" cx="965" cy="78" r="6.5" fill="#ffe899" style="animation-delay:0.2s"/>
+        <circle class="bulb" cx="1055" cy="91" r="6.5" fill="#ffcf70" style="animation-delay:0.5s"/>
+        <circle class="bulb" cx="1140" cy="104" r="6.5" fill="#ffe899" style="animation-delay:0.3s"/>
+      </g>
+    </svg>
+
+    <!-- Top-Left Red Triangular Pennant Flag ("SAHITHI") -->
+    <div class="pennant-container absolute left-2 sm:left-6 top-20 sm:top-24 w-44 sm:w-64 z-10 pointer-events-none">
+      <svg viewBox="0 0 280 120" class="w-full h-auto drop-shadow-xl">
+        <rect x="14" y="6" width="10" height="108" rx="5" fill="#c9935b" stroke="#6b4423" stroke-width="2"/>
+        <circle cx="19" cy="6" r="6" fill="#ffd166" stroke="#b87d00" stroke-width="1.5"/>
+        <g class="pennant-flag">
+          <polygon points="24,18 264,52 24,86" fill="#e63946" stroke="#9e1b26" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="32,27 238,52 32,77" fill="none" stroke="rgba(255,248,230,0.45)" stroke-width="2" stroke-dasharray="6,4"/>
+          <rect x="12" y="22" width="14" height="5" rx="2.5" fill="#fff8e6"/>
+          <rect x="12" y="77" width="14" height="5" rx="2.5" fill="#fff8e6"/>
+          <text x="108" y="61" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" letter-spacing="2.5">SAHITHI</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Header Instruction / Celebration Text -->
+    <div class="absolute top-14 sm:top-16 left-1/2 -translate-x-1/2 z-20 text-center w-full px-4 pointer-events-none">
+      <h1 id="headline-text" class="text-2xl sm:text-4xl font-bold tracking-tight drop-shadow-md text-amber-100 transition-all duration-500">
+        strike a match
+      </h1>
+      <p id="subline-text" class="text-sm sm:text-base text-white/80 mt-1 font-medium transition-all duration-500">
+        click the matchbox below to light Sahithi's candles
+      </p>
+    </div>
+
+    <!-- Table Surface -->
+    <div class="table-surface"></div>
+
+    <!-- Left Balloon Cluster & Gift Boxes -->
+    <div class="balloon-group absolute left-0 sm:left-4 bottom-10 sm:bottom-14 w-36 sm:w-56 z-10 pointer-events-none">
+      <svg viewBox="0 0 220 340" class="w-full h-auto drop-shadow-lg">
+        <path d="M 55 155 Q 80 230 95 310" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" fill="none"/>
+        <path d="M 105 110 Q 100 210 95 310" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" fill="none"/>
+        <path d="M 150 140 Q 125 225 95 310" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" fill="none"/>
+        <path d="M 78 195 Q 85 250 95 310" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" fill="none"/>
+        <ellipse cx="105" cy="78" rx="32" ry="38" fill="#2f3542"/>
+        <ellipse cx="94" cy="64" rx="8" ry="13" fill="rgba(255,255,255,0.22)" transform="rotate(-18 94 64)"/>
+        <ellipse cx="148" cy="112" rx="31" ry="37" fill="#06d6a0"/>
+        <ellipse cx="137" cy="98" rx="8" ry="12" fill="rgba(255,255,255,0.3)" transform="rotate(-18 137 98)"/>
+        <ellipse cx="56" cy="126" rx="33" ry="39" fill="#e63946"/>
+        <ellipse cx="44" cy="110" rx="9" ry="14" fill="rgba(255,255,255,0.3)" transform="rotate(-18 44 110)"/>
+        <ellipse cx="86" cy="166" rx="30" ry="35" fill="#ffd166"/>
+        <ellipse cx="76" cy="153" rx="8" ry="11" fill="rgba(255,255,255,0.4)" transform="rotate(-18 76 153)"/>
+        <g transform="translate(20, 268)">
+          <rect x="0" y="14" width="58" height="48" rx="6" fill="#06d6a0"/>
+          <rect x="24" y="14" width="10" height="48" fill="#ffd166"/>
+          <rect x="-4" y="6" width="66" height="14" rx="4" fill="#05b88a"/>
+          <rect x="24" y="6" width="10" height="14" fill="#ffd166"/>
+          <path d="M 29 6 C 18 -6, 12 2, 29 6 C 46 2, 40 -6, 29 6" fill="#ffd166"/>
+        </g>
+        <g transform="translate(86, 282)">
+          <rect x="0" y="10" width="46" height="38" rx="5" fill="#e63946"/>
+          <rect x="19" y="10" width="8" height="38" fill="#fff3c4"/>
+          <rect x="-3" y="4" width="52" height="11" rx="3" fill="#c92a37"/>
+          <rect x="19" y="4" width="8" height="11" fill="#fff3c4"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Right Balloon Cluster & Gift Boxes -->
+    <div class="balloon-group right absolute right-0 sm:right-4 bottom-10 sm:bottom-14 w-36 sm:w-56 z-10 pointer-events-none">
+      <svg viewBox="0 0 220 340" class="w-full h-auto drop-shadow-lg">
+        <path d="M 65 145 Q 95 225 125 310" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" fill="none"/>
+        <path d="M 115 110 Q 120 210 125 310" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" fill="none"/>
+        <path d="M 164 150 Q 145 230 125 310" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" fill="none"/>
+        <path d="M 135 190 Q 130 250 125 310" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" fill="none"/>
+        <ellipse cx="115" cy="76" rx="32" ry="38" fill="#ffd166"/>
+        <ellipse cx="104" cy="62" rx="8" ry="13" fill="rgba(255,255,255,0.4)" transform="rotate(-18 104 62)"/>
+        <ellipse cx="70" cy="116" rx="31" ry="37" fill="#e63946"/>
+        <ellipse cx="59" cy="102" rx="8" ry="12" fill="rgba(255,255,255,0.3)" transform="rotate(-18 59 102)"/>
+        <ellipse cx="164" cy="122" rx="32" ry="38" fill="#2f3542"/>
+        <ellipse cx="152" cy="108" rx="9" ry="13" fill="rgba(255,255,255,0.22)" transform="rotate(-18 152 108)"/>
+        <ellipse cx="132" cy="164" rx="30" ry="35" fill="#06d6a0"/>
+        <ellipse cx="122" cy="151" rx="8" ry="11" fill="rgba(255,255,255,0.3)" transform="rotate(-18 122 151)"/>
+        <g transform="translate(132, 266)">
+          <rect x="0" y="14" width="60" height="50" rx="6" fill="#ffd166"/>
+          <rect x="25" y="14" width="10" height="50" fill="#e63946"/>
+          <rect x="-4" y="6" width="68" height="14" rx="4" fill="#f5b727"/>
+          <rect x="25" y="6" width="10" height="14" fill="#e63946"/>
+          <path d="M 30 6 C 18 -7, 10 2, 30 6 C 50 2, 42 -7, 30 6" fill="#e63946"/>
+        </g>
+        <g transform="translate(76, 282)">
+          <rect x="0" y="10" width="48" height="38" rx="5" fill="#2f3542"/>
+          <rect x="20" y="10" width="8" height="38" fill="#06d6a0"/>
+          <rect x="-3" y="4" width="54" height="11" rx="3" fill="#475063"/>
+          <rect x="20" y="4" width="8" height="11" fill="#06d6a0"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Floating Red Balloon Carrying Little White Envelope (Revealed after celebration) -->
+    <div id="envelope-balloon-wrap" role="button" tabindex="0" aria-label="Open birthday note">
+      <svg width="110" height="165" viewBox="0 0 110 165" class="drop-shadow-xl">
+        <path d="M 55 82 Q 50 100 55 118" stroke="rgba(255,255,255,0.85)" stroke-width="2" fill="none"/>
+        <ellipse cx="55" cy="44" rx="34" ry="40" fill="#e63946"/>
+        <ellipse cx="42" cy="28" rx="9" ry="15" fill="rgba(255,255,255,0.32)" transform="rotate(-18 42 28)"/>
+        <polygon points="50,82 60,82 55,89" fill="#c92a37"/>
+        <g transform="translate(22, 114)">
+          <rect x="0" y="0" width="66" height="44" rx="5" fill="#fffdf5" stroke="#e2d9c8" stroke-width="2"/>
+          <polygon points="0,0 33,24 66,0" fill="#f7f1e1" stroke="#e2d9c8" stroke-width="1.5"/>
+          <path d="M 33 27 C 33 27, 26 22, 26 18 C 26 15, 29 14, 31 16 C 32 17, 33 18, 33 18 C 33 18, 34 17, 35 16 C 37 14, 40 15, 40 18 C 40 22, 33 27, 33 27 Z" fill="#e63946"/>
+        </g>
+      </svg>
+      <span class="mt-1 px-3 py-0.5 rounded-full bg-amber-300 text-amber-950 text-xs font-bold shadow-md animate-bounce">
+        tap to open 💌
+      </span>
+    </div>
+
+    <!-- Center Birthday Cake Stage -->
+    <div id="cake-stage" class="absolute left-1/2 bottom-16 sm:bottom-20 -translate-x-1/2 w-[360px] sm:w-[440px] z-15">
+      <svg id="cake-svg" viewBox="0 0 440 360" class="w-full h-auto overflow-visible drop-shadow-2xl">
+        <ellipse cx="220" cy="340" rx="90" ry="12" fill="rgba(0,0,0,0.28)"/>
+        <path d="M 192 292 L 248 292 L 260 332 L 180 332 Z" fill="#e2e8f0"/>
+        <ellipse cx="220" cy="332" rx="46" ry="8" fill="#cbd5e1"/>
+        <ellipse cx="220" cy="292" rx="166" ry="22" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <ellipse cx="220" cy="295" rx="154" ry="16" fill="#e2e8f0"/>
+
+        <ellipse cx="220" cy="282" rx="134" ry="15" fill="rgba(30,15,10,0.35)"/>
+        <path d="M 88 182 L 88 268 A 132 18 0 0 0 352 268 L 352 182 Z" fill="#5c3317"/>
+        <path d="M 88 228 A 132 18 0 0 0 352 228 L 352 239 A 132 18 0 0 1 88 239 Z" fill="#d4a373"/>
+        <path d="M 88 262 A 132 18 0 0 0 352 262 L 352 268 A 132 18 0 0 1 88 268 Z" fill="#46250f"/>
+
+        <ellipse cx="220" cy="182" rx="132" ry="22" fill="#fff8eb"/>
+
+        <path d="M 88 182
+                 A 132 22 0 0 0 352 182
+                 L 352 195
+                 C 340 205, 336 226, 326 226
+                 C 316 226, 316 196, 300 198
+                 C 286 200, 282 236, 268 236
+                 C 254 236, 256 202, 238 202
+                 C 220 202, 218 228, 204 228
+                 C 190 228, 190 202, 172 200
+                 C 154 198, 152 234, 138 234
+                 C 124 234, 126 200, 110 196
+                 C 96 192, 96 210, 88 202 Z"
+              fill="#f4a261" opacity="0.95"/>
+
+        <path d="M 88 182
+                 A 132 22 0 0 0 352 182
+                 L 352 188
+                 C 334 194, 332 209, 318 209
+                 C 306 209, 306 192, 290 194
+                 C 276 196, 272 214, 258 214
+                 C 244 214, 244 196, 224 196
+                 C 206 196, 204 213, 188 213
+                 C 172 213, 172 195, 154 193
+                 C 138 191, 134 211, 120 211
+                 C 106 211, 104 194, 88 188 Z"
+              fill="#fffdf7"/>
+
+        <g>
+          <rect x="128" y="176" width="9" height="3.5" rx="1.7" fill="#e63946" transform="rotate(-22 128 176)"/>
+          <rect x="160" y="185" width="9" height="3.5" rx="1.7" fill="#06d6a0" transform="rotate(18 160 185)"/>
+          <rect x="195" y="173" width="9" height="3.5" rx="1.7" fill="#4cc9f0" transform="rotate(-10 195 173)"/>
+          <rect x="242" y="184" width="9" height="3.5" rx="1.7" fill="#f77f00" transform="rotate(25 242 184)"/>
+          <rect x="278" y="175" width="9" height="3.5" rx="1.7" fill="#e63946" transform="rotate(-15 278 175)"/>
+          <rect x="308" y="184" width="9" height="3.5" rx="1.7" fill="#06d6a0" transform="rotate(30 308 184)"/>
+          <rect x="142" y="189" width="8" height="3.5" rx="1.7" fill="#ffd166" transform="rotate(12 142 189)"/>
+          <rect x="220" y="191" width="8" height="3.5" rx="1.7" fill="#ef476f" transform="rotate(-28 220 191)"/>
+          <rect x="266" y="190" width="8" height="3.5" rx="1.7" fill="#4cc9f0" transform="rotate(8 266 190)"/>
+        </g>
+
+        <g>
+          <circle cx="118" cy="178" r="7" fill="#d62828"/>
+          <circle cx="116" cy="175.5" r="2" fill="rgba(255,255,255,0.6)"/>
+          <circle cx="176" cy="186" r="6.5" fill="#c1121f"/>
+          <circle cx="174" cy="183.5" r="1.8" fill="rgba(255,255,255,0.6)"/>
+          <circle cx="232" cy="188" r="7" fill="#d62828"/>
+          <circle cx="230" cy="185.5" r="2" fill="rgba(255,255,255,0.6)"/>
+          <circle cx="292" cy="183" r="6.5" fill="#c1121f"/>
+          <circle cx="290" cy="180.5" r="1.8" fill="rgba(255,255,255,0.6)"/>
+          <circle cx="326" cy="177" r="6.5" fill="#d62828"/>
+          <circle cx="324" cy="174.5" r="1.8" fill="rgba(255,255,255,0.6)"/>
+        </g>
+
+        <!-- Cursive White Frosting Name on Front of Cake: "Sahithi" -->
+        <text x="220" y="264" text-anchor="middle" fill="#fffdf7" font-family="Pacifico, cursive" font-size="38" style="filter: drop-shadow(0 2px 2px rgba(0,0,0,0.45));">Sahithi</text>
+
+        <!-- Candles Group (5 interactive candles) -->
+        <g id="candles-layer"></g>
+      </svg>
+    </div>
+
+    <!-- Bottom Interactive Control Bar -->
+    <div class="absolute bottom-3 sm:bottom-5 left-0 right-0 z-30 flex items-center justify-center gap-3 px-4 flex-wrap">
+      <button id="matchbox-btn" class="pulse flex items-center gap-2 bg-amber-900/90 hover:bg-amber-800 border-2 border-amber-400/70 rounded-xl px-3 py-2 shadow-lg cursor-pointer">
+        <svg width="34" height="22" viewBox="0 0 38 24">
+          <rect x="2" y="3" width="34" height="18" rx="3" fill="#e63946" stroke="#ffd166" stroke-width="1.5"/>
+          <rect x="2" y="16" width="34" height="5" fill="#4a2c2a"/>
+          <circle cx="19" cy="10" r="3.5" fill="#ffd166"/>
+        </svg>
+        <span class="text-xs sm:text-sm font-bold text-amber-100">Strike Match</span>
+      </button>
+
+      <button id="wish-made-btn" class="btn-pill hidden">
+        <span>✨ Wish Made</span>
+      </button>
+
+      <div id="mic-meter-wrap">
+        <span class="text-xs font-semibold text-white/90">Blow</span>
+        <div id="mic-bar"><div id="mic-fill"></div></div>
+      </div>
+
+      <button id="blow-btn" class="btn-pill btn-red hidden">
+        <span>💨 Blow Out Candles</span>
+      </button>
+
+      <button id="enable-mic-btn" class="btn-ghost hidden">
+        🎤 Use Mic to Blow
+      </button>
+
+      <button id="replay-bottom-btn" class="btn-ghost hidden">
+        🔁 Light it again
+      </button>
+    </div>
+
+    <!-- Custom Matchstick Cursor -->
+    <div id="match-cursor">
+      <svg viewBox="0 0 110 36" width="110" height="36">
+        <rect x="18" y="15" width="88" height="6" rx="3" fill="#d9a066" stroke="#7c4f24" stroke-width="1.2"/>
+        <ellipse cx="16" cy="18" rx="7" ry="5" fill="#b91c1c"/>
+        <g id="match-flame" style="transform-origin: 16px 15px;">
+          <path d="M 16 1 C 23 8, 22 16, 16 18 C 10 16, 9 8, 16 1 Z" fill="#ff9f1c"/>
+          <path d="M 16 6 C 19.5 10, 19 15, 16 16.5 C 13 15, 12.5 10, 16 6 Z" fill="#fff3a8"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Birthday Note Card Modal -->
+    <div id="card-modal" role="dialog" aria-modal="true">
+      <div class="birthday-card">
+        <button id="close-card-btn" aria-label="Close card" class="absolute top-3 right-4 text-2xl text-stone-400 hover:text-stone-700 cursor-pointer">&times;</button>
+        <div class="text-center mb-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tracking-wider uppercase">
+            A sister's note for you
+          </span>
+        </div>
+        <h2 class="script-font text-3xl text-rose-600 text-center mb-3">
+          Happy Birthday, sis!
+        </h2>
+        <div class="hand-font text-2xl leading-snug text-stone-700 space-y-2 mb-5 px-1">
+          <p>Dear <span class="text-rose-600 font-bold">Sahithi</span>,</p>
+          <p>
+            Having you as my sister is one of my greatest blessings—thank you for the endless laughs, the silly fights, and always having my back.
+          </p>
+          <p>
+            May this new year bring you warm smiles, sweet cake, big dreams coming true, and all the happiness you deserve.
+          </p>
+          <p class="text-right pt-2 text-amber-800 font-bold">— Always in your corner, your sibling 💗</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+          <button id="card-replay-btn" class="btn-pill justify-center">
+            🕯️ Light it again
+          </button>
+          <button id="share-btn" class="btn-pill btn-red justify-center">
+            🎁 Make one for a friend
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast"></div>
+  </div>
+
+  <script>
+    const CANDLE_COUNT = 5;
+    const CANDLE_POSITIONS = [142, 181, 220, 259, 298];
+    const CANDLE_COLORS = ['#e63946', '#06d6a0', '#4cc9f0', '#ffd166', '#ef476f'];
+
+    let state = 'idle';
+    let candlesLit = Array(CANDLE_COUNT).fill(false);
+    let matchActive = false;
+    let isMuted = false;
+    let audioCtx = null;
+    let micStream = null;
+    let micAnalyser = null;
+    let micRafId = null;
+    let confettiParticles = [];
+    let confettiRafId = null;
+
+    const scene = document.getElementById('scene');
+    const warmGlow = document.getElementById('warm-glow');
+    const headlineText = document.getElementById('headline-text');
+    const sublineText = document.getElementById('subline-text');
+    const candlesLayer = document.getElementById('candles-layer');
+    const matchboxBtn = document.getElementById('matchbox-btn');
+    const matchCursor = document.getElementById('match-cursor');
+    const wishMadeBtn = document.getElementById('wish-made-btn');
+    const blowBtn = document.getElementById('blow-btn');
+    const enableMicBtn = document.getElementById('enable-mic-btn');
+    const micMeterWrap = document.getElementById('mic-meter-wrap');
+    const micFill = document.getElementById('mic-fill');
+    const replayBottomBtn = document.getElementById('replay-bottom-btn');
+    const envelopeBalloonWrap = document.getElementById('envelope-balloon-wrap');
+    const cardModal = document.getElementById('card-modal');
+    const closeCardBtn = document.getElementById('close-card-btn');
+    const cardReplayBtn = document.getElementById('card-replay-btn');
+    const shareBtn = document.getElementById('share-btn');
+    const muteBtn = document.getElementById('mute-btn');
+    const iconSoundOn = document.getElementById('icon-sound-on');
+    const iconSoundOff = document.getElementById('icon-sound-off');
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) audioCtx = new AudioCtx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function renderCandles() {
+      candlesLayer.innerHTML = '';
+      CANDLE_POSITIONS.forEach((x, idx) => {
+        const color = CANDLE_COLORS[idx % CANDLE_COLORS.length];
+        const yBase = 178 - (idx % 2 === 0 ? 2 : 0);
+        const candleHeight = idx === 2 ? 56 : 50;
+        const yTop = yBase - candleHeight;
+
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'candle-unit');
+        g.setAttribute('data-index', idx);
+        g.style.cursor = 'pointer';
+
+        const hit = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        hit.setAttribute('x', x - 18);
+        hit.setAttribute('y', yTop - 34);
+        hit.setAttribute('width', 36);
+        hit.setAttribute('height', candleHeight + 36);
+        hit.setAttribute('fill', 'transparent');
+        g.appendChild(hit);
+
+        const body = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        body.setAttribute('x', x - 6);
+        body.setAttribute('y', yTop);
+        body.setAttribute('width', 12);
+        body.setAttribute('height', candleHeight);
+        body.setAttribute('rx', 4);
+        body.setAttribute('fill', color);
+        g.appendChild(body);
+
+        const stripe = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        stripe.setAttribute('d', `M ${x - 6} ${yTop + 12} L ${x + 6} ${yTop + 6} M ${x - 6} ${yTop + 26} L ${x + 6} ${yTop + 20} M ${x - 6} ${yTop + 40} L ${x + 6} ${yTop + 34}`);
+        stripe.setAttribute('stroke', 'rgba(255,255,255,0.45)');
+        stripe.setAttribute('stroke-width', '3');
+        g.appendChild(stripe);
+
+        const wick = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        wick.setAttribute('x1', x);
+        wick.setAttribute('y1', yTop);
+        wick.setAttribute('x2', x);
+        wick.setAttribute('y2', yTop - 9);
+        wick.setAttribute('stroke', '#2b1f1a');
+        wick.setAttribute('stroke-width', '2.5');
+        wick.setAttribute('stroke-linecap', 'round');
+        g.appendChild(wick);
+
+        const flameG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        flameG.setAttribute('id', `flame-${idx}`);
+        flameG.setAttribute('class', 'candle-flame');
+
+        const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        halo.setAttribute('cx', x);
+        halo.setAttribute('cy', yTop - 18);
+        halo.setAttribute('r', 16);
+        halo.setAttribute('fill', 'rgba(255, 200, 70, 0.35)');
+        flameG.appendChild(halo);
+
+        const outer = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        outer.setAttribute('d', `M ${x} ${yTop - 32} C ${x + 9} ${yTop - 22}, ${x + 8} ${yTop - 11}, ${x} ${yTop - 9} C ${x - 8} ${yTop - 11}, ${x - 9} ${yTop - 22}, ${x} ${yTop - 32} Z`);
+        outer.setAttribute('fill', '#ff9f1c');
+        flameG.appendChild(outer);
+
+        const inner = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        inner.setAttribute('d', `M ${x} ${yTop - 24} C ${x + 4.5} ${yTop - 18}, ${x + 4} ${yTop - 12}, ${x} ${yTop - 10.5} C ${x - 4} ${yTop - 12}, ${x - 4.5} ${yTop - 18}, ${x} ${yTop - 24} Z`);
+        inner.setAttribute('fill', '#fff8c4');
+        flameG.appendChild(inner);
+
+        g.appendChild(flameG);
+
+        const handleLight = () => {
+          if (state === 'idle' || state === 'lighting') {
+            if (!matchActive) activateMatch();
+            lightCandle(idx);
+          }
+        };
+
+        g.addEventListener('pointerenter', () => {
+          if (matchActive) lightCandle(idx);
+        });
+        g.addEventListener('click', handleLight);
+
+        candlesLayer.appendChild(g);
+      });
+    }
+
+    function playSparkSound() {
+      if (isMuted) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520 + Math.random() * 160, now);
+      osc.frequency.exponentialRampToValueAtTime(980, now + 0.08);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    }
+
+    function activateMatch() {
+      ensureAudioContext();
+      matchActive = true;
+      state = 'lighting';
+      matchCursor.classList.add('active');
+      matchboxBtn.classList.remove('pulse');
+      headlineText.textContent = "now light 'em up";
+      sublineText.textContent = "hover or tap each candle to light it";
+      playSparkSound();
+    }
+
+    function updateWarmGlow() {
+      const litCount = candlesLit.filter(Boolean).length;
+      warmGlow.style.opacity = Math.min(1, (litCount / CANDLE_COUNT) * 0.95).toFixed(2);
+    }
+
+    function lightCandle(idx) {
+      if (candlesLit[idx]) return;
+      candlesLit[idx] = true;
+      const flame = document.getElementById(`flame-${idx}`);
+      if (flame) flame.classList.add('lit');
+      playSparkSound();
+      updateWarmGlow();
+
+      if (candlesLit.every(Boolean)) {
+        matchActive = false;
+        matchCursor.classList.remove('active');
+        matchboxBtn.classList.add('hidden');
+        state = 'wish';
+        headlineText.textContent = "close your eyes. make a wish.";
+        sublineText.textContent = "when you're ready, tap below to blow them out";
+        wishMadeBtn.classList.remove('hidden');
+      }
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      if (!matchActive) return;
+      matchCursor.style.transform = `translate(${e.clientX - 16}px, ${e.clientY - 14}px) rotate(-18deg)`;
+    });
+
+    matchboxBtn.addEventListener('click', () => {
+      if (state === 'idle') {
+        activateMatch();
+      } else if (state === 'lighting') {
+        const nextIdx = candlesLit.indexOf(false);
+        if (nextIdx !== -1) lightCandle(nextIdx);
+      }
+    });
+
+    wishMadeBtn.addEventListener('click', () => {
+      ensureAudioContext();
+      state = 'blow';
+      wishMadeBtn.classList.add('hidden');
+      blowBtn.classList.remove('hidden');
+      enableMicBtn.classList.remove('hidden');
+      headlineText.textContent = "now blow!";
+      sublineText.textContent = "blow into your mic, press Space, or tap the button";
+    });
+
+    async function startMicDetection() {
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast("Mic not supported here — use the button or Space!");
+          return;
+        }
+        ensureAudioContext();
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const source = audioCtx.createMediaStreamSource(micStream);
+        micAnalyser = audioCtx.createAnalyser();
+        micAnalyser.fftSize = 256;
+        source.connect(micAnalyser);
+
+        enableMicBtn.classList.add('hidden');
+        micMeterWrap.classList.add('active');
+        showToast("Mic active! Blow gently at your screen 💨");
+
+        const dataArray = new Uint8Array(micAnalyser.frequencyBinCount);
+        const checkVolume = () => {
+          if (state !== 'blow') return;
+          micAnalyser.getByteFrequencyData(dataArray);
+          let sum = 0;
+          for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
+          const avg = sum / dataArray.length;
+          const pct = Math.min(100, Math.round((avg / 85) * 100));
+          micFill.style.width = `${pct}%`;
+
+          if (avg > 42) {
+            extinguishCandles();
+            return;
+          }
+          micRafId = requestAnimationFrame(checkVolume);
+        };
+        checkVolume();
+      } catch (err) {
+        showToast("Mic permission declined — tap Blow Out Candles!");
+      }
+    }
+
+    function stopMic() {
+      if (micRafId) {
+        cancelAnimationFrame(micRafId);
+        micRafId = null;
+      }
+      if (micStream) {
+        micStream.getTracks().forEach(t => t.stop());
+        micStream = null;
+      }
+      micMeterWrap.classList.remove('active');
+      micFill.style.width = '0%';
+    }
+
+    enableMicBtn.addEventListener('click', startMicDetection);
+    blowBtn.addEventListener('click', extinguishCandles);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && state === 'blow') {
+        e.preventDefault();
+        extinguishCandles();
+      }
+    });
+
+    function spawnSmokePuffs() {
+      const cakeRect = document.getElementById('cake-svg').getBoundingClientRect();
+      CANDLE_POSITIONS.forEach((svgX, idx) => {
+        const x = cakeRect.left + (svgX / 440) * cakeRect.width;
+        const y = cakeRect.top + (116 / 360) * cakeRect.height;
+        for (let i = 0; i < 3; i++) {
+          setTimeout(() => {
+            const puff = document.createElement('div');
+            puff.className = 'smoke-puff';
+            puff.style.left = `${x}px`;
+            puff.style.top = `${y}px`;
+            puff.style.setProperty('--drift', `${(Math.random() - 0.5) * 44}px`);
+            document.body.appendChild(puff);
+            setTimeout(() => puff.remove(), 1700);
+          }, i * 160 + idx * 40);
+        }
+      });
+    }
+
+    function extinguishCandles() {
+      if (state !== 'blow') return;
+      state = 'celebrate';
+      stopMic();
+      blowBtn.classList.add('hidden');
+      enableMicBtn.classList.add('hidden');
+
+      candlesLit.fill(false);
+      for (let i = 0; i < CANDLE_COUNT; i++) {
+        const flame = document.getElementById(`flame-${i}`);
+        if (flame) flame.classList.remove('lit');
+      }
+      updateWarmGlow();
+      spawnSmokePuffs();
+
+      setTimeout(() => {
+        scene.classList.add('celebrate');
+        headlineText.textContent = "happy birthday Sahithi!";
+        headlineText.classList.add('text-amber-200');
+        sublineText.textContent = "something special for you 🎉";
+        replayBottomBtn.classList.remove('hidden');
+
+        launchConfetti();
+        playHappyBirthdayMelody();
+
+        setTimeout(() => {
+          envelopeBalloonWrap.classList.add('show');
+        }, 1200);
+      }, 450);
+    }
+
+    function playHappyBirthdayMelody() {
+      if (isMuted) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+
+      const notes = [
+        [261.63, 0.3], [261.63, 0.2], [293.66, 0.5], [261.63, 0.5], [349.23, 0.5], [329.63, 0.9],
+        [261.63, 0.3], [261.63, 0.2], [293.66, 0.5], [261.63, 0.5], [392.00, 0.5], [349.23, 0.9],
+        [261.63, 0.3], [261.63, 0.2], [523.25, 0.5], [440.00, 0.5], [349.23, 0.5], [329.63, 0.5], [293.66, 0.9],
+        [466.16, 0.3], [466.16, 0.2], [440.00, 0.5], [349.23, 0.5], [392.00, 0.5], [349.23, 1.1]
+      ];
+
+      let startTime = audioCtx.currentTime + 0.1;
+      notes.forEach(([freq, dur]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, startTime);
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.linearRampToValueAtTime(0.14, startTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + dur - 0.03);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + dur);
+        startTime += dur + 0.04;
+      });
+    }
+
+    function resizeCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ['#e63946', '#ffd166', '#06d6a0', '#4cc9f0', '#f77f00', '#ef476f', '#ffffff'];
+      confettiParticles = [];
+      for (let i = 0; i < 160; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: Math.random() * -confettiCanvas.height * 0.6 - 20,
+          w: Math.random() * 10 + 6,
+          h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: Math.random() * 2.8 + 2.1,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 8
+        });
+      }
+
+      const ctx = confettiCanvas.getContext('2d');
+      function animate() {
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiParticles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          if (p.y > confettiCanvas.height + 20) {
+            p.y = -20;
+            p.x = Math.random() * confettiCanvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (state === 'celebrate') {
+          confettiRafId = requestAnimationFrame(animate);
+        }
+      }
+      if (confettiRafId) cancelAnimationFrame(confettiRafId);
+      animate();
+    }
+
+    function stopConfetti() {
+      if (confettiRafId) {
+        cancelAnimationFrame(confettiRafId);
+        confettiRafId = null;
+      }
+      const ctx = confettiCanvas.getContext('2d');
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }
+
+    envelopeBalloonWrap.addEventListener('click', () => {
+      cardModal.classList.add('open');
+    });
+
+    closeCardBtn.addEventListener('click', () => {
+      cardModal.classList.remove('open');
+    });
+
+    cardModal.addEventListener('click', (e) => {
+      if (e.target === cardModal) cardModal.classList.remove('open');
+    });
+
+    function resetExperience() {
+      state = 'idle';
+      matchActive = false;
+      candlesLit.fill(false);
+      stopMic();
+      stopConfetti();
+      cardModal.classList.remove('open');
+      envelopeBalloonWrap.classList.remove('show');
+      scene.classList.remove('celebrate');
+      matchCursor.classList.remove('active');
+      warmGlow.style.opacity = '0';
+
+      matchboxBtn.classList.remove('hidden');
+      matchboxBtn.classList.add('pulse');
+      wishMadeBtn.classList.add('hidden');
+      blowBtn.classList.add('hidden');
+      enableMicBtn.classList.add('hidden');
+      replayBottomBtn.classList.add('hidden');
+
+      headlineText.textContent = "strike a match";
+      headlineText.classList.remove('text-amber-200');
+      sublineText.textContent = "click the matchbox below to light Sahithi's candles";
+
+      renderCandles();
+    }
+
+    replayBottomBtn.addEventListener('click', resetExperience);
+    cardReplayBtn.addEventListener('click', resetExperience);
+
+    shareBtn.addEventListener('click', () => {
+      const dummy = document.createElement('input');
+      dummy.value = window.location.href;
+      document.body.appendChild(dummy);
+      dummy.select();
+      document.execCommand('copy');
+      document.body.removeChild(dummy);
+      showToast("Link copied! Share it with a friend 🎉");
+    });
+
+    muteBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      iconSoundOn.classList.toggle('hidden', isMuted);
+      iconSoundOff.classList.toggle('hidden', !isMuted);
+      showToast(isMuted ? "Sound muted" : "Sound enabled");
+    });
+
+    renderCandles();
+  </script>
+</body>
+</html>
